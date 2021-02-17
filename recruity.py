@@ -24,23 +24,30 @@ async def on_message(message):
     app_category = 'Recruits - In Progress'
     category = discord.utils.get(guild.categories, name=app_category)
     app_channel = 'application - ' + message.author.display_name
+    officer_category = 'Officer Discussion'
+    ocategory = discord.utils.get(guild.categories, name=officer_category)
+    officer_channel = 'discussion - ' + message.author.display_name
     admin_role = get(guild.roles, name="Officer")
+
     overwrites = {
         guild.default_role: discord.PermissionOverwrite(read_messages=False),
         admin_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
         guild.me: discord.PermissionOverwrite(read_messages=True, send_messages=True),
         message.author: discord.PermissionOverwrite(read_messages=True, send_messages=True)
     }
-
-    if message.author == client.user:
-        return
+    overwrites2 = {
+        guild.default_role: discord.PermissionOverwrite(read_messages=False),
+        admin_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
+        guild.me: discord.PermissionOverwrite(read_messages=True, send_messages=True)
+    }
 
     if message.content == '!apply' and message.channel.name == 'application-info':
         await guild.create_text_channel(app_channel,category=category,overwrites=overwrites)
+        await guild.create_text_channel(officer_channel,category=ocategory,overwrites=overwrites2)
         await message.delete()
 
     if message.content != '!apply' and message.channel.name == 'application-info':
-        await message.author.send('READING REMINDER GOES HERE')
+        await message.author.send('Please use the !apply command to start the application process. All messages are removed from this channel. Thank you!')
         await message.delete()
     
 
@@ -50,9 +57,35 @@ async def on_guild_channel_create(channel):
 
     guild = channel.guild
     app_category = 'Recruits - In Progress'
+    officer_category = 'Officer Discussion'
     category = discord.utils.get(guild.categories, name=app_category)
+    ocategory = discord.utils.get(guild.categories, name=officer_category)
 
+    embed = discord.Embed(
+        title= "Overclock Guild Application",
+            url= "http://overclock.gg",
+            description= "Please complete this application as a response in this channel. Officers and Advisors will review it and get back to you in time. Thank you.",
+            color = discord.Color.blue())
+    embed.set_author(name="Overclock Officers", icon_url="https://i.imgur.com/c8wBt4I.png")
+    embed.add_field(name="Online name:", value="\u200b", inline=False)
+    embed.add_field(name="Will you be able to make the listed guild time (Yes/No)?", value="""Wed:  8.00PM - 12.00PM EST
+                                                                                              Thur: 8.00PM - 11.00PM EST
+                                                                                              Fri:  8.00PM - 11.00PM EST""", inline=False)
+    embed.add_field(name="How many hours a day would you say you play World of Warcraft?", value="\u200b", inline=False)
+    embed.add_field(name="What time of day are you most active on the game", value="(Morning/Afternoon/Evening/Late Night)?", inline=False)
+    #embed.add_field(name="\u200b", value="\u200b")
+    embed.add_field(name="Link your Warcraft Logs profile:", value="\u200b", inline=False)
+    embed.add_field(name="Link a log of a raid where you feel like you performed exceptionally:", value="\u200b", inline=False)
+    embed.add_field(name="Link your raiding talent tree (https://classic.wowhead.com/talent-calc):", value="\u200b", inline=False)
+    embed.add_field(name="Link a screenshot, clip, or stream of your current UI:", value="\u200b", inline=False)
+    embed.add_field(name="We require that you have 1 alt for splits going into TBC. It does not need to be max level until 6 weeks after release.", value="Are you able to fulfil this requirement, and what class,spec, and race do you plan to play? Feel free to list other alts here as well.", inline=False)
+    #embed.add_field(name="\u200b", value="\u200b")
+    embed.add_field(name="What previous experience do you have, either in classic WoW, or retail WoW", value="(Rankings/Speed Running/Guilds/Servers/etc)?", inline=False)
+    embed.add_field(name="What did you enjoy most about other guilds that you have raided with?", value="\u200b", inline=False)
+    embed.add_field(name="What did you enjoy the least about other guilds that you have raided with?", value="\u200b", inline=False)
+    embed.add_field(name="Why are you interested in joining Overclock?", value="What makes you an above average candidate for our roster?", inline=False)
+                 
     if channel.category == category:
-        await channel.send('APPLICATION GOES HERE')
+        await channel.send(embed=embed)
 
 client.run(TOKEN)
