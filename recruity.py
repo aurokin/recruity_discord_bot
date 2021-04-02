@@ -70,7 +70,7 @@ async def on_guild_channel_create(channel):
     embed.add_field(name="Online name:", value="\u200b", inline=False)
     embed.add_field(name="Will you be able to make the listed guild time (Yes/No)?", value="""Wed:  8.00PM - 12.00PM EST
                                                                                               Thur: 8.00PM - 11.00PM EST
-                                                                                              Fri:  8.00PM - 11.00PM EST""", inline=False)
+                                                                                              Mon:  8.00PM - 11.00PM EST""", inline=False)
     embed.add_field(name="How many hours a day would you say you play World of Warcraft?", value="\u200b", inline=False)
     embed.add_field(name="What time of day are you most active on the game", value="(Morning/Afternoon/Evening/Late Night)?", inline=False)
     #embed.add_field(name="\u200b", value="\u200b")
@@ -78,7 +78,7 @@ async def on_guild_channel_create(channel):
     embed.add_field(name="Link a log of a raid where you feel like you performed exceptionally:", value="\u200b", inline=False)
     embed.add_field(name="Link your raiding talent tree (https://classic.wowhead.com/talent-calc):", value="\u200b", inline=False)
     embed.add_field(name="Link a screenshot, clip, or stream of your current UI:", value="\u200b", inline=False)
-    embed.add_field(name="We require that you have 1 alt for splits going into TBC. It does not need to be max level until 6 weeks after release.", value="Are you able to fulfil this requirement, and what class,spec, and race do you plan to play? Feel free to list other alts here as well.", inline=False)
+    embed.add_field(name="We require that you have 1 alt for splits going into TBC. It does not need to be max level until 3 weeks after release.", value="Are you able to fulfil this requirement, and what class,spec, and race do you plan to play? Feel free to list other alts here as well.", inline=False)
     #embed.add_field(name="\u200b", value="\u200b")
     embed.add_field(name="What previous experience do you have, either in classic WoW, or retail WoW", value="(Rankings/Speed Running/Guilds/Servers/etc)?", inline=False)
     embed.add_field(name="What did you enjoy most about other guilds that you have raided with?", value="\u200b", inline=False)
