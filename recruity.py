@@ -74,6 +74,7 @@ async def on_guild_channel_create(channel):
     embed.add_field(name="How many hours a day would you say you play World of Warcraft?", value="\u200b", inline=False)
     embed.add_field(name="What time of day are you most active on the game", value="(Morning/Afternoon/Evening/Late Night)?", inline=False)
     #embed.add_field(name="\u200b", value="\u200b")
+    embed.add_field(name="What Role/Class are you applying as? We consider all exceptional players regardless of current recruitment need", value="\u200b", inline=False)
     embed.add_field(name="Link your Warcraft Logs profile:", value="\u200b", inline=False)
     embed.add_field(name="Link a log of a raid where you feel like you performed exceptionally:", value="\u200b", inline=False)
     embed.add_field(name="Link your raiding talent tree (https://classic.wowhead.com/talent-calc):", value="\u200b", inline=False)
