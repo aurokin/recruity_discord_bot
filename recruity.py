@@ -33,6 +33,7 @@ async def on_message(message):
     overwrites = {
         guild.default_role: discord.PermissionOverwrite(read_messages=False),
         admin_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
+        advisor_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
         guild.me: discord.PermissionOverwrite(read_messages=True, send_messages=True),
         message.author: discord.PermissionOverwrite(read_messages=True, send_messages=True)
     }
