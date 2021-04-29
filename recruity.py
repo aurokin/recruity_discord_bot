@@ -28,6 +28,7 @@ async def on_message(message):
     ocategory = discord.utils.get(guild.categories, name=officer_category)
     officer_channel = 'discussion - ' + message.author.display_name
     admin_role = get(guild.roles, name="Officer")
+    advisor_role = get(guild.roles, name="Advisor")
 
     overwrites = {
         guild.default_role: discord.PermissionOverwrite(read_messages=False),
@@ -38,6 +39,7 @@ async def on_message(message):
     overwrites2 = {
         guild.default_role: discord.PermissionOverwrite(read_messages=False),
         admin_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
+        advisor_role: discord.PermissionOverwrite(read_messages=True, send_messages=True),
         guild.me: discord.PermissionOverwrite(read_messages=True, send_messages=True)
     }
 
