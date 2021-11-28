@@ -72,7 +72,8 @@ async def on_guild_channel_create(channel):
             color = discord.Color.blue())
     embed.set_author(name="Overclock Officers", icon_url="https://i.imgur.com/c8wBt4I.png")
     embed.add_field(name="Online name:", value="\u200b", inline=False)
-    embed.add_field(name="Will you be able to make the listed guild time (Yes/No)?", value="""Wed:  8.30PM - 12.00AM EST
+    embed.add_field(name="Will you be able to make the listed guild time (Yes/No)?", value="""Tue:  8.30PM - 12.00AM EST
+                                                                                              Wed:  8.30PM - 12.00AM EST
                                                                                               Thur: 8.30PM - 12.00AM EST
                                                                                               Mon:  8.30PM - 12.00AM EST""", inline=False)
     embed.add_field(name="How many hours a day would you say you play World of Warcraft?", value="\u200b", inline=False)
