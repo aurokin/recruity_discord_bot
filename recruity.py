@@ -49,6 +49,9 @@ async def on_message(message):
         await guild.create_text_channel(app_channel,category=category,overwrites=overwrites)
         await guild.create_text_channel(officer_channel,category=ocategory,overwrites=overwrites2)
         await message.delete()
+        role = discord.utils.get(guild.roles, name="Applicant")
+        user = message.author
+        await user.add_roles(role)
 
     if message.content != '!apply' and message.channel.name == 'application-info':
         await message.author.send('Please use the !apply command to start the application process. All messages are removed from this channel. Thank you!')
