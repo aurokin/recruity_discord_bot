@@ -25,7 +25,7 @@ async def on_message(message):
     app_category = 'Recruits - In Progress'
     category = discord.utils.get(guild.categories, name=app_category)
     app_channel = 'application - ' + message.author.display_name
-    officer_category = 'Officer Discussion'
+    officer_category = 'Advisor Discussion'
     ocategory = discord.utils.get(guild.categories, name=officer_category)
     officer_channel = 'discussion - ' + message.author.display_name
     admin_role = get(guild.roles, name="Officer")
