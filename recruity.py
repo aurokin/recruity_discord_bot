@@ -64,7 +64,7 @@ async def on_guild_channel_create(channel):
 
     guild = channel.guild
     app_category = 'Recruits - In Progress'
-    officer_category = 'Officer Discussion'
+    officer_category = 'Advisor Discussion'
     category = discord.utils.get(guild.categories, name=app_category)
     ocategory = discord.utils.get(guild.categories, name=officer_category)
 
